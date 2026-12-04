@@ -269,6 +269,8 @@ body.agreeopen{overflow:hidden}
 .c-red .cath{background:#fbe6e6;color:#a32323}.sportgrp,.socgrp{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 12px 6px;margin:16px 0}.sportgrp{border-top:5px solid #a32323}.socgrp{border-top:5px solid #1f5fae;margin-top:22px}
 .socgrp .acc,.sportgrp .acc{border-left-width:1px!important}
 .morelinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:14px;color:var(--muted)}.morelinks a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;color:var(--ink);font-weight:600}.morelinks .i{width:16px;height:16px;color:var(--red)}
+.fullpol{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1f5fae,#3b7fd0);color:#fff;border-radius:18px;padding:16px;margin:16px 0 8px;text-decoration:none;box-shadow:0 6px 18px rgba(31,95,174,.25)}.fullpol>.i{flex:none;width:48px;height:48px;padding:11px;border-radius:14px;background:rgba(255,255,255,.2);color:#fff}.fullpol b{display:block;font-size:19px;line-height:1.25}.fullpol small{display:block;font-size:13.5px;opacity:.92;margin-top:3px}.fullpol>div{flex:1}.fullpol .go{font-size:24px;font-weight:700}
+.fullpol-sub{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -389,6 +391,8 @@ body.agreeopen{overflow:hidden}
 <p class="err" id="askerr" hidden><span data-l="en">Type a question first.</span><span data-l="es">Escriba una pregunta primero.</span></p>
 <div id="askout"></div>
 </div>
+<a class="fullpol" href="#all"><svg class="i"><use href="#i-book"/></svg><div><b><span data-l="en">See ALL board policies</span><span data-l="es">Ver TODAS las políticas de la junta</span></b><small><span data-l="en">The full USD 353 policy manual, every policy by section</span><span data-l="es">El manual completo de políticas de USD 353, cada política por sección</span></small></div><span class="go">→</span></a>
+<div class="fullpol-sub"><a class="btn" href="#recent"><svg class="i"><use href="#i-sparkle"/></svg><span data-l="en">Recently updated</span><span data-l="es">Actualizadas recientemente</span></a><a class="btn" href="#forms"><svg class="i"><use href="#i-file"/></svg><span data-l="en">Policy forms</span><span data-l="es">Formularios de políticas</span></a></div>
 <a class="rowlink" href="#topics"><svg class="i"><use href="#i-search"/></svg><span class="t"><b><span data-l="en">Search policies by topic</span><span data-l="es">Buscar políticas por tema</span></b><small><span data-l="en">22 topics, from absences to phones</span><span data-l="es">22 temas, de ausencias a teléfonos</span></small></span><svg class="i chev"><use href="#i-right"/></svg></a>
 <a class="rowlink" href="#howto"><svg class="i"><use href="#i-sparkle"/></svg><span class="t"><b><span data-l="en">How do I…?</span><span data-l="es">¿Cómo hago…?</span></b><small><span data-l="en">Step-by-step guides</span><span data-l="es">Guías paso a paso</span></small></span><svg class="i chev"><use href="#i-right"/></svg></a>
 <a class="rowlink" href="#handbooks"><svg class="i"><use href="#i-book"/></svg><span class="t"><b><span data-l="en">Student handbooks</span><span data-l="es">Manuales estudiantiles</span></b><small><span data-l="en">Elementary, middle and high school, 2026–27</span><span data-l="es">Primaria, secundaria y preparatoria, 2026–27</span></small></span><svg class="i chev"><use href="#i-right"/></svg></a>
@@ -396,8 +400,6 @@ body.agreeopen{overflow:hidden}
 <a class="rowlink" href="#glossary"><svg class="i"><use href="#i-book"/></svg><span class="t"><b><span data-l="en">What does that mean?</span><span data-l="es">¿Qué significa?</span></b><small><span data-l="en">School terms and acronyms explained</span><span data-l="es">Términos y siglas explicados</span></small></span><svg class="i chev"><use href="#i-right"/></svg></a>
 <a class="rowlink" href="#teachers"><svg class="i"><use href="#i-file"/></svg><span class="t"><b><span data-l="en">Teacher contract</span><span data-l="es">Contrato de maestros</span></b><small><span data-l="en">2025–26 negotiated agreement highlights</span><span data-l="es">Puntos clave del acuerdo 2025–26</span></small></span><svg class="i chev"><use href="#i-right"/></svg></a>
 <a class="rowlink" href="#staff"><svg class="i"><use href="#i-users"/></svg><span class="t"><b><span data-l="en">Classified staff handbook</span><span data-l="es">Manual del personal clasificado</span></b><small><span data-l="en">Paras, aides, custodians and office staff</span><span data-l="es">Paraprofesionales, asistentes, conserjes y oficina</span></small></span><svg class="i chev"><use href="#i-right"/></svg></a>
-<div class="lbl"><span data-l="en">Want to dig deeper? The full policy manual</span><span data-l="es">¿Quiere ver más? El manual completo de políticas</span></div>
-<div class="btns"><a class="btn" href="#all"><svg class="i"><use href="#i-book"/></svg><span data-l="en">Full list</span><span data-l="es">Lista completa</span></a><a class="btn" href="#recent"><svg class="i"><use href="#i-sparkle"/></svg><span data-l="en">Recently updated</span><span data-l="es">Actualizadas recientemente</span></a><a class="btn" href="#forms"><svg class="i"><use href="#i-file"/></svg><span data-l="en">Forms</span><span data-l="es">Formularios</span></a></div>
 <p class="note" data-l="es">Las políticas oficiales del distrito están en inglés.</p>
 </section><section data-page="handbooks" data-title="Handbooks" data-nav="policies">
 <a class="back" href="#policies"><svg class="i"><use href="#i-left"/></svg><span data-l="en">Policies</span><span data-l="es">Políticas</span></a>
@@ -712,11 +714,14 @@ const STOP=new Set('a an the of to in on for is are can my our we i do does what
 function terms(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.has(w));}
 async function loadKB(){if(KB)return KB;KB=await fetch('docs/kb.json').then(r=>r.json());KB.c.forEach(c=>c.l=(c.h+' '+c.t).toLowerCase());return KB;}
 function retrieve(qs){const ws=terms(qs);const stem=w=>w.replace(/(ing|es|s|ed)$/,'');const ss=ws.map(stem);
-  const hit=txt=>{const l=txt.toLowerCase();return ss.reduce((n,w)=>n+(w.length>2&&l.includes(w)?1:0),0);};
+  const WR=ss.filter(w=>w.length>2).map(w=>new RegExp('(^|[^\\p{L}\\p{N}])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(s|es|ed|d|ing|ies|e)?(?![\\p{L}\\p{N}])','giu'));
+  const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const hit=txt=>{const l=nrm(txt);return WR.reduce((n,r)=>{r.lastIndex=0;return n+(r.test(l)?1:0)},0);};
+  const cnt=txt=>{const l=nrm(txt);return WR.reduce((n,r)=>{r.lastIndex=0;const m=(l.match(r)||[]).length;return n+(m?1+Math.min(m,3)*0.2:0)},0);};
   const tops=DATA.topics.map(t=>({t,s:hit(t.l+' '+t.w)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,2).map(x=>x.t);
   const pset=new Map();tops.forEach(t=>t.p.forEach(p=>pset.set(p.c,{...p,hb:t.hb})));
   DATA.pol.filter(p=>p.s!=='X').map(p=>({p,s:hit(p.t)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,4).forEach(x=>{if(!pset.has(x.p.c))pset.set(x.p.c,{c:x.p.c,t:x.p.t,u:x.p.u,d:x.p.d,q:''})});
-  const ch=KB.c.map(c=>({c,s:ss.reduce((n,w)=>{if(w.length<3)return n;const m=c.l.split(w).length-1;return n+(m?1+Math.min(m,3)*0.2:0)},0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,7).map(x=>x.c);
+  const ch=KB.c.map(c=>({c,s:cnt(c.l)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,7).map(x=>x.c);
   return {pols:[...pset.values()].slice(0,10),chunks:ch};}
 function md(s){s=esc(s);s=s.replace(/\[([^\]]+)\]\((https?:[^)\s]+|docs\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
   return s.split(/\n{2,}/).map(b=>/^\s*[-•]\s/m.test(b)?'<ul>'+b.split(/\n/).filter(x=>x.trim()).map(x=>'<li>'+x.replace(/^\s*[-•]\s*/,'')+'</li>').join('')+'</ul>':'<p>'+b.replace(/\n/g,'<br>')+'</p>').join('');}
