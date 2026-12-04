@@ -611,7 +611,7 @@ function meetingsHTML(){
   return h;
 }
 const TXC=new WeakMap();function txt(el){let s=TXC.get(el);if(s==null){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode())a.push(w.currentNode.nodeValue);s=a.join(' ');TXC.set(el,s)}return s}
-function vSearch(term){
+function vSearch(term,loose){
   const STOP=new Set('a an the to of in on for and or is are my our your i me we how do does can what when where who why with at by up be it if from about this that child children kid kids student students son daughter el la los las de del y o en un una mi mis su sus que como para por es se hijo hija hijos niño niña estudiante day days today día días hoy school schools escuela escuelas usd 353'.split(' '));
   const all=term.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,' ').split(/\s+/).filter(w=>w.length>1);
   let words=all.filter(w=>!STOP.has(w));if(!words.length)words=all;
@@ -621,7 +621,7 @@ enfermo:'enferma enfermedad ausencia ausencias',enferma:'enfermo ausencia ausenc
   const re=words.map(w=>new RegExp('(^|[^\\p{L}])('+[w,...((SYN[w]||'').split(' ').filter(Boolean))].map(esc2).join('|')+')(s|es|ed|d|ing|ies)?(?![\\p{L}])','iu'));
   const cnt=s=>re.reduce((n,r)=>n+(r.test(s)?1:0),0);
   const need=words.length;
-  const pick=(arr,full,title)=>{let sc=arr.map(x=>({x,n:cnt(full(x)),tt:cnt(title(x))}));let m=sc.filter(o=>o.n>=need);if(!m.length&&need>1){const best=Math.max(0,...sc.map(o=>o.n));if(best>0)m=sc.filter(o=>o.n===best)}return m.sort((a,b)=>(b.tt-a.tt)||(b.n-a.n)).map(o=>o.x)};
+  const pick=(arr,full,title)=>{let sc=arr.map(x=>({x,n:cnt(full(x)),tt:cnt(title(x))}));let m=sc.filter(o=>o.n>=need);if(!m.length&&need>1&&loose){const best=Math.max(0,...sc.map(o=>o.n));if(best>0)m=sc.filter(o=>o.n===best)}return m.sort((a,b)=>(b.tt-a.tt)||(b.n-a.n)).map(o=>o.x)};
   const ttl=el=>(el.dataset.search||'')+' '+((el.querySelector('[data-l="en"]')||{}).textContent||'')+' '+((el.querySelector('[data-l="es"]')||{}).textContent||'');
   const blocks=pick([...document.querySelectorAll('[data-search]')],txt,ttl);
   const tops=pick(DATA.topics,t=>t.l+' '+t.w,t=>t.l);
@@ -631,6 +631,16 @@ enfermo:'enferma enfermedad ausencia ausencias',enferma:'enfermo ausencia ausenc
   if(blocks.length) h+=`<h3 class="sh">In this guide</h3>`+blocks.map(el=>`<a class="rowlink" href="#${el.id}">${ic(el.dataset.icon||'right')}<span class="t"><b>${esc((el.querySelector(`[data-l="${document.body.classList.contains('es')?'es':'en'}"]`)||{}).textContent||el.dataset.search)}</b><small>${esc(el.closest('section').dataset.title)}</small></span>${ic('right').replace('class="i"','class="i chev"')}</a>`).join('');
   if(tops.length) h+=`<h3 class="sh">Policy topics</h3>`+tops.map(t=>`<a class="rowlink" href="#topic-${t.k}">${ic('book')}<span class="t"><b>${esc(t.l)}</b><small>${t.p.length} policies</small></span>${ic('right').replace('class="i"','class="i chev"')}</a>`).join('');
   if(pols.length) h+=`<h3 class="sh">Other matching policies</h3><div class="pc">${pols.map(row).join('')}</div>`;
+  if(typeof KB!=='undefined'&&KB){
+    const CAPS=/([A-Z][A-Z0-9&\/'’()\-]+(?:[ ,:][A-Z0-9&\/'’()\-]+){0,7})/g;
+    const head=c=>{let at=-1;for(const r of re){r.lastIndex=0;const m=r.exec(c.t);if(m&&(at<0||m.index<at))at=m.index}const pre=c.t.slice(0,at<0?c.t.length:at+40);let best='';for(const m of pre.matchAll(CAPS)){const s=m[1].trim();if(s.replace(/[^A-Z]/g,'').length<5||/^USD$|^WHS$|^WMS$/.test(s))continue;if(at>=0&&m.index<=at+1&&m.index+m[0].length>=at){best=s;break}if(at<0||m.index<at)best=s}let w=best.split(/\s+/).filter(x=>!/[()]/.test(x));while(w.length&&w[w.length-1].replace(/[^A-Z]/g,'').length<2)w.pop();while(w.length&&w[0].replace(/[^A-Z]/g,'').length<2)w.shift();w=w.slice(0,6);return w.some(x=>x.replace(/[^A-Z]/g,'').length>=4)?w.join(' ').replace(/[,:\-]+$/,''):''};
+    const tl=s=>s.toLowerCase().replace(/(^|[\s\/(&-])\S/g,x=>x.toUpperCase()).replace(/\bUsd\b/g,'USD').replace(/\bWhs\b/g,'WHS').replace(/\bWms\b/g,'WMS');
+    const SN={E:'Elementary handbook',M:'Middle school handbook',H:'High school handbook'};
+    let hb=pick(KB.c.filter(c=>'EMH'.includes(c.s)&&c.t.length>60&&!/\.{8,}/.test(c.t)),c=>c.t,c=>head(c)).map(c=>({c,t:head(c)})).filter(x=>x.t);
+    const seen=new Set();hb=hb.filter(x=>{const k=x.c.s+x.t;if(seen.has(k))return false;seen.add(k);return true}).slice(0,5);
+    if(hb.length) h+=`<h3 class="sh">In the student handbooks</h3>`+hb.map(({c,t:title})=>{const s=KB.src[c.s];return `<a class="rowlink" href="${s.u}#page=${c.p}" target="_blank" rel="noopener">${ic('book')}<span class="t"><b>${esc(tl(title))}</b><small>${SN[c.s]} 2026–27, page ${c.p}</small></span>${ic('right').replace('class="i"','class="i chev"')}</a>`}).join('');}
+  else if(typeof loadKB==='function'){loadKB().then(()=>{if(q.value.trim())render(false)}).catch(()=>{})}
+  if(!h&&!loose)return vSearch(term,true);
   return h||`<div class="none">Nothing in this guide or the USD 353 policy manual matches “${esc(term)}.” Try a different word, browse the <a href="#topics">policy topics</a>, or contact the district.</div>`;
 }
 const PAGES=[...document.querySelectorAll('section[data-page]')];
